@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pappalardo Web Agency - Siti Web, Social Media & IA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #FF6B35;
+            --secondary: #004E89;
+            --accent: #F7B801;
+            --dark: #0A0E27;
+            --light: #F8F9FA;
+            --gradient: linear-gradient(135deg, #FF6B35 0%, #F7B801 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--dark);
+            color: var(--light);
+            overflow-x: hidden;
+        }
+
+        /* Smooth scroll behavior */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.2rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(10, 14, 39, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 107, 53, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .logo {
+            font-family: 'Unbounded', cursive;
+            font-size: 1.3rem;
+            font-weight: 800;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            color: var(--light);
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 0 5%;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 80%;
+            height: 120%;
+            background: radial-gradient(circle, rgba(255, 107, 53, 0.1) 0%, transparent 70%);
+            animation: fadeIn 1s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s ease-out 0.2s forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-family: 'Unbounded', cursive;
+            font-size: clamp(2rem, 5vw, 4rem);
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            color: rgba(248, 249, 250, 0.8);
+            max-width: 700px;
+            margin: 0 auto 2.5rem;
+            line-height: 1.8;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--gradient);
+            color: var(--dark);
+            box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 107, 53, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--light);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        /* Services Section */
+        .services {
+            padding: 6rem 5%;
+            position: relative;
+        }
+
+        .section-title {
+            font-family: 'Unbounded', cursive;
+            font-size: clamp(1.8rem, 4vw, 3rem);
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 1rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: rgba(248, 249, 250, 0.7);
+            max-width: 600px;
+            margin: 0 auto 3rem;
+            font-size: 1.05rem;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 107, 53, 0.2);
+            border-radius: 20px;
+            padding: 2rem;
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 10px 40px rgba(255, 107, 53, 0.2);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .service-card h3 {
+            font-family: 'Unbounded', cursive;
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: var(--light);
+        }
+
+        .service-card p {
+            color: rgba(248, 249, 250, 0.8);
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+
+        /* About Section */
+        .about {
+            padding: 6rem 5%;
+            background: rgba(0, 78, 137, 0.05);
+        }
+
+        .about-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .about-content h2 {
+            font-family: 'Unbounded', cursive;
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-content p {
+            color: rgba(248, 249, 250, 0.8);
+            line-height: 1.8;
+            margin-bottom: 1.2rem;
+            font-size: 1rem;
+        }
+
+        .values-grid {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .value-item {
+            background: rgba(255, 255, 255, 0.03);
+            border-left: 3px solid var(--primary);
+            padding: 1.5rem;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .value-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+            transform: translateX(5px);
+        }
+
+        .value-item h4 {
+            color: var(--primary);
+            font-family: 'Unbounded', cursive;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .value-item h4 i {
+            color: var(--accent);
+        }
+
+        .value-item p {
+            margin: 0;
+            font-size: 0.95rem;
+            color: rgba(248, 249, 250, 0.7);
+        }
+
+        /* Portfolio Section */
+        .portfolio {
+            padding: 6rem 5%;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .portfolio-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            aspect-ratio: 16/10;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.1), rgba(247, 184, 1, 0.1));
+        }
+
+        .portfolio-screenshot {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .portfolio-item:hover .portfolio-screenshot {
+            transform: scale(1.05);
+        }
+
+        .portfolio-item:hover {
+            box-shadow: 0 15px 50px rgba(255, 107, 53, 0.3);
+        }
+
+        .portfolio-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 1.5rem;
+            background: linear-gradient(to top, rgba(10, 14, 39, 0.95), transparent);
+            transform: translateY(100%);
+            transition: transform 0.4s ease;
+        }
+
+        .portfolio-item:hover .portfolio-overlay {
+            transform: translateY(0);
+        }
+
+        .portfolio-item h4 {
+            font-family: 'Unbounded', cursive;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--accent);
+        }
+
+        .portfolio-item p {
+            color: rgba(248, 249, 250, 0.8);
+            font-size: 0.9rem;
+        }
+
+        /* Testimonials Section */
+        .testimonials {
+            padding: 6rem 5%;
+            background: rgba(0, 78, 137, 0.05);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 107, 53, 0.2);
+            border-radius: 15px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--primary);
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.2);
+        }
+
+        .stars {
+            color: var(--accent);
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            letter-spacing: 2px;
+        }
+
+        .testimonial-text {
+            color: rgba(248, 249, 250, 0.9);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--dark);
+        }
+
+        .author-info h5 {
+            color: var(--light);
+            margin-bottom: 0.2rem;
+            font-size: 1rem;
+        }
+
+        .author-info p {
+            color: rgba(248, 249, 250, 0.6);
+            font-size: 0.85rem;
+        }
+
+        /* Hosting Section */
+        .hosting {
+            padding: 6rem 5%;
+        }
+
+        .hosting-container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .pricing-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 2px solid var(--primary);
+            border-radius: 20px;
+            padding: 3rem 2rem;
+            margin-top: 2rem;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .pricing-card:hover {
+            box-shadow: 0 10px 40px rgba(255, 107, 53, 0.3);
+        }
+
+        .pricing-badge {
+            position: absolute;
+            top: -15px;
+            right: 20px;
+            background: var(--gradient);
+            color: var(--dark);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+
+        .price {
+            font-family: 'Unbounded', cursive;
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 1rem 0;
+        }
+
+        .price-period {
+            color: rgba(248, 249, 250, 0.6);
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        .features-list {
+            list-style: none;
+            margin: 2rem 0;
+            text-align: left;
+        }
+
+        .features-list li {
+            padding: 0.8rem 0;
+            color: rgba(248, 249, 250, 0.9);
+            position: relative;
+            padding-left: 2rem;
+            font-size: 0.95rem;
+        }
+
+        .features-list li i {
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-size: 1.1rem;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 6rem 5%;
+            background: rgba(0, 78, 137, 0.05);
+        }
+
+        .contact-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 107, 53, 0.2);
+            border-radius: 20px;
+            padding: 2.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--accent);
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.9rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 107, 53, 0.3);
+            border-radius: 10px;
+            color: var(--light);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(10, 14, 39, 0.95);
+            padding: 4rem 5% 2rem;
+            border-top: 1px solid rgba(255, 107, 53, 0.1);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-main {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-about .footer-logo {
+            font-family: 'Unbounded', cursive;
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+
+        .footer-about p {
+            color: rgba(248, 249, 250, 0.7);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        .footer-column h4 {
+            color: var(--primary);
+            font-family: 'Unbounded', cursive;
+            margin-bottom: 1.2rem;
+            font-size: 1rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: rgba(248, 249, 250, 0.7);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 107, 53, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--light);
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 107, 53, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-bottom p {
+            color: rgba(248, 249, 250, 0.5);
+            font-size: 0.85rem;
+        }
+
+        .footer-legal {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .footer-legal a {
+            color: rgba(248, 249, 250, 0.5);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-legal a:hover {
+            color: var(--primary);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 968px) {
+            .nav-links {
+                position: fixed;
+                left: -100%;
+                top: 70px;
+                flex-direction: column;
+                background: rgba(10, 14, 39, 0.98);
+                width: 100%;
+                padding: 2rem;
+                gap: 1.5rem;
+                transition: left 0.3s ease;
+            }
+
+            .nav-links.active {
+                left: 0;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .about-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .footer-main {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .services-grid,
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .price {
+                font-size: 2.5rem;
+            }
+
+            .contact-container {
+                padding: 1.5rem;
+            }
+        }
+
+        /* Scroll reveal animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">pappalardowebagency</div>
+        <button class="mobile-menu-btn" onclick="toggleMenu()">
+            <i class="fas fa-bars"></i>
+        </button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home" onclick="closeMenu()">Home</a></li>
+            <li><a href="#servizi" onclick="closeMenu()">Servizi</a></li>
+            <li><a href="#chi-siamo" onclick="closeMenu()">Chi Siamo</a></li>
+            <li><a href="#portfolio" onclick="closeMenu()">Portfolio</a></li>
+            <li><a href="#recensioni" onclick="closeMenu()">Recensioni</a></li>
+            <li><a href="#hosting" onclick="closeMenu()">Hosting</a></li>
+            <li><a href="#contatti" onclick="closeMenu()">Contatti</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Innovazione Digitale, Risultati Concreti</h1>
+            <p>Siti web professionali, gestione social media e integrazione intelligenza artificiale per far crescere il tuo business online.</p>
+            <div class="cta-buttons">
+                <a href="#contatti" class="btn btn-primary">Richiedi Preventivo</a>
+                <a href="#portfolio" class="btn btn-secondary">Scopri i Progetti</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services reveal" id="servizi">
+        <h2 class="section-title">I Nostri Servizi</h2>
+        <p class="section-subtitle">Soluzioni digitali su misura per far crescere la tua attività</p>
+        
+        <div class="services-grid">
+            <div class="service-card">
+                <i class="fas fa-globe service-icon"></i>
+                <h3>Siti Web Professionali</h3>
+                <p>Realizziamo siti web vetrina moderni, veloci e ottimizzati per i motori di ricerca. Design responsive che funziona perfettamente su ogni dispositivo.</p>
+            </div>
+            
+            <div class="service-card">
+                <i class="fas fa-chart-line service-icon"></i>
+                <h3>Social Media Manager</h3>
+                <p>Gestiamo i tuoi profili social con contenuti strategici, pianificazione editoriale e campagne pubblicitarie mirate per aumentare il tuo engagement.</p>
+            </div>
+            
+            <div class="service-card">
+                <i class="fas fa-robot service-icon"></i>
+                <h3>Integrazione IA</h3>
+                <p>Implementiamo soluzioni di intelligenza artificiale nel tuo sito: chatbot, automazioni, analisi dati e strumenti AI per migliorare l'esperienza utente.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about reveal" id="chi-siamo">
+        <div class="about-container">
+            <div class="about-content">
+                <h2>Chi Siamo</h2>
+                <p>
+                    Pappalardo Web Agency nasce dalla passione per il digitale e dall'esperienza nel settore del web development e del digital marketing. 
+                </p>
+                <p>
+                    Siamo un team giovane e dinamico che crede nel potere della tecnologia per trasformare le piccole e medie imprese. La nostra missione è rendere accessibili a tutti soluzioni digitali professionali, combinando creatività, competenza tecnica e una profonda comprensione delle esigenze dei nostri clienti.
+                </p>
+                <p>
+                    Ogni progetto che realizziamo è pensato per generare valore reale: più visibilità, più clienti, più risultati.
+                </p>
+            </div>
+            
+            <div class="values-grid">
+                <div class="value-item">
+                    <h4><i class="fas fa-lightbulb"></i> Innovazione</h4>
+                    <p>Utilizziamo le tecnologie più avanzate, inclusa l'intelligenza artificiale, per creare soluzioni all'avanguardia.</p>
+                </div>
+                
+                <div class="value-item">
+                    <h4><i class="fas fa-bullseye"></i> Risultati</h4>
+                    <p>Il nostro focus è sui risultati concreti: più traffico, più conversioni, più successo per il tuo business.</p>
+                </div>
+                
+                <div class="value-item">
+                    <h4><i class="fas fa-handshake"></i> Trasparenza</h4>
+                    <p>Crediamo nella comunicazione chiara e onesta. Nessun costo nascosto, solo collaborazione autentica.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section class="portfolio reveal" id="portfolio">
+        <h2 class="section-title">Portfolio</h2>
+        <p class="section-subtitle">Alcuni dei siti vetrina che abbiamo realizzato</p>
+        
+        <div class="portfolio-grid">
+            <div class="portfolio-item">
+                <svg class="portfolio-screenshot" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+                    <rect width="800" height="500" fill="#1a1f35"/>
+                    <rect x="0" y="0" width="800" height="80" fill="#0a0e27"/>
+                    <circle cx="40" cy="40" r="8" fill="#ff6b35"/>
+                    <rect x="80" y="25" width="100" height="30" rx="5" fill="#ff6b35"/>
+                    <rect x="50" y="150" width="300" height="40" rx="5" fill="#f7b801"/>
+                    <rect x="50" y="210" width="400" height="15" rx="3" fill="#004e89"/>
+                    <rect x="50" y="235" width="350" height="15" rx="3" fill="#004e89"/>
+                    <rect x="50" y="280" width="200" height="50" rx="25" fill="#ff6b35"/>
+                    <rect x="500" y="120" width="250" height="200" rx="10" fill="#0a0e27" opacity="0.5"/>
+                    <text x="400" y="460" font-family="Arial" font-size="20" fill="#f8f9fa" text-anchor="middle">Studio Legale Rossi</text>
+                </svg>
+                <div class="portfolio-overlay">
+                    <h4>Studio Legale Rossi</h4>
+                    <p>Sito vetrina professionale con form contatti e area news</p>
+                </div>
+            </div>
+            
+            <div class="portfolio-item">
+                <svg class="portfolio-screenshot" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+                    <rect width="800" height="500" fill="#2d1810"/>
+                    <rect x="0" y="0" width="800" height="80" fill="#1a0f08"/>
+                    <circle cx="400" cy="40" r="20" fill="#ff6b35"/>
+                    <rect x="100" y="150" width="600" height="250" rx="15" fill="#1a0f08"/>
+                    <rect x="130" y="180" width="200" height="180" rx="10" fill="#ff6b35" opacity="0.3"/>
+                    <rect x="350" y="180" width="200" height="180" rx="10" fill="#f7b801" opacity="0.3"/>
+                    <rect x="570" y="180" width="100" height="180" rx="10" fill="#004e89" opacity="0.3"/>
+                    <text x="400" y="460" font-family="Arial" font-size="20" fill="#f8f9fa" text-anchor="middle">Ristorante Da Mario</text>
+                </svg>
+                <div class="portfolio-overlay">
+                    <h4>Ristorante Da Mario</h4>
+                    <p>Sito vetrina con menu digitale e sistema prenotazioni</p>
+                </div>
+            </div>
+            
+            <div class="portfolio-item">
+                <svg class="portfolio-screenshot" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+                    <rect width="800" height="500" fill="#1a2530"/>
+                    <rect x="0" y="0" width="800" height="70" fill="#0f1820"/>
+                    <rect x="50" y="30" width="120" height="10" rx="5" fill="#ff6b35"/>
+                    <rect x="100" y="120" width="250" height="150" rx="10" fill="#004e89" opacity="0.4"/>
+                    <rect x="370" y="120" width="250" height="150" rx="10" fill="#004e89" opacity="0.4"/>
+                    <rect x="100" y="290" width="250" height="150" rx="10" fill="#004e89" opacity="0.4"/>
+                    <rect x="370" y="290" width="250" height="150" rx="10" fill="#004e89" opacity="0.4"/>
+                    <text x="400" y="480" font-family="Arial" font-size="20" fill="#f8f9fa" text-anchor="middle">Immobiliare Casa Bella</text>
+                </svg>
+                <div class="portfolio-overlay">
+                    <h4>Immobiliare Casa Bella</h4>
+                    <p>Portale vetrina con galleria immobili e ricerca avanzata</p>
+                </div>
+            </div>
+            
+            <div class="portfolio-item">
+                <svg class="portfolio-screenshot" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+                    <rect width="800" height="500" fill="#fdf5f0"/>
+                    <rect x="0" y="0" width="800" height="80" fill="#fff"/>
+                    <circle cx="400" cy="40" r="25" fill="#ff6b35"/>
+                    <rect x="200" y="130" width="400" height="60" rx="5" fill="#ff6b35" opacity="0.2"/>
+                    <rect x="150" y="220" width="180" height="200" rx="15" fill="#f7b801" opacity="0.3"/>
+                    <rect x="350" y="220" width="180" height="200" rx="15" fill="#ff6b35" opacity="0.3"/>
+                    <rect x="550" y="220" width="100" height="200" rx="15" fill="#004e89" opacity="0.3"/>
+                    <text x="400" y="480" font-family="Arial" font-size="20" fill="#0a0e27" text-anchor="middle">Centro Estetico Glamour</text>
+                </svg>
+                <div class="portfolio-overlay">
+                    <h4>Centro Estetico Glamour</h4>
+                    <p>Sito vetrina con booking online e galleria trattamenti</p>
+                </div>
+            </div>
+            
+            <div class="portfolio-item">
+                <svg class="portfolio-screenshot" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+                    <rect width="800" height="500" fill="#0a0e27"/>
+                    <rect x="0" y="0" width="800" height="70" fill="#000"/>
+                    <rect x="100" y="120" width="600" height="300" rx="10" fill="#1a1f35"/>
+                    <rect x="130" y="150" width="270" height="240" rx="5" fill="#ff6b35" opacity="0.2"/>
+                    <rect x="420" y="150" width="260" height="115" rx="5" fill="#f7b801" opacity="0.2"/>
+                    <rect x="420" y="275" width="260" height="115" rx="5" fill="#004e89" opacity="0.2"/>
+                    <text x="400" y="470" font-family="Arial" font-size="20" fill="#f8f9fa" text-anchor="middle">Architetto Bianchi</text>
+                </svg>
+                <div class="portfolio-overlay">
+                    <h4>Architetto Bianchi</h4>
+                    <p>Portfolio online con galleria progetti e chatbot IA</p>
+                </div>
+            </div>
+            
+            <div class="portfolio-item">
+                <svg class="portfolio-screenshot" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+                    <rect width="800" height="500" fill="#1a1a1a"/>
+                    <rect x="0" y="0" width="800" height="80" fill="#0f0f0f"/>
+                    <circle cx="80" cy="40" r="15" fill="#ff6b35"/>
+                    <rect x="200" y="150" width="400" height="80" rx="5" fill="#ff6b35"/>
+                    <rect x="150" y="260" width="150" height="150" rx="10" fill="#004e89" opacity="0.4"/>
+                    <rect x="325" y="260" width="150" height="150" rx="10" fill="#f7b801" opacity="0.4"/>
+                    <rect x="500" y="260" width="150" height="150" rx="10" fill="#ff6b35" opacity="0.4"/>
+                    <text x="400" y="470" font-family="Arial" font-size="20" fill="#f8f9fa" text-anchor="middle">Palestra FitZone</text>
+                </svg>
+                <div class="portfolio-overlay">
+                    <h4>Palestra FitZone</h4>
+                    <p>Sito vetrina con calendario corsi e area soci</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials reveal" id="recensioni">
+        <h2 class="section-title">Cosa Dicono di Noi</h2>
+        <p class="section-subtitle">La soddisfazione dei nostri clienti è il nostro miglior biglietto da visita</p>
+        
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p class="testimonial-text">
+                    "Servizio eccellente! Hanno creato il sito del mio studio legale in tempi record. Professionalità e competenza al top. Consigliatissimi!"
+                </p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">AR</div>
+                    <div class="author-info">
+                        <h5>Avv. Andrea Rossi</h5>
+                        <p>Studio Legale</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p class="testimonial-text">
+                    "Finalmente un sito moderno per il mio ristorante! I clienti adorano il menu digitale e le prenotazioni sono aumentate del 40%. Grazie!"
+                </p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">MF</div>
+                    <div class="author-info">
+                        <h5>Mario Ferrari</h5>
+                        <p>Ristoratore</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p class="testimonial-text">
+                    "La gestione dei nostri social media è migliorata tantissimo. Post professionali, engagement in crescita e tanti nuovi clienti. Super soddisfatta!"
+                </p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">LC</div>
+                    <div class="author-info">
+                        <h5>Laura Colombo</h5>
+                        <p>Centro Estetico</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p class="testimonial-text">
+                    "Il chatbot AI che hanno integrato nel mio sito risponde alle domande dei clienti 24/7. Un investimento che si è ripagato in un mese!"
+                </p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">GB</div>
+                    <div class="author-info">
+                        <h5>Giorgio Bianchi</h5>
+                        <p>Architetto</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p class="testimonial-text">
+                    "Ottimo rapporto qualità-prezzo. Sito velocissimo, design elegante e assistenza sempre disponibile. Non potevo chiedere di meglio!"
+                </p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">SV</div>
+                    <div class="author-info">
+                        <h5>Silvia Verdi</h5>
+                        <p>Agenzia Immobiliare</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p class="testimonial-text">
+                    "Team giovane e preparato. Hanno capito subito cosa volevo e l'hanno realizzato perfettamente. La mia palestra ora ha una presenza online seria!"
+                </p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">PR</div>
+                    <div class="author-info">
+                        <h5>Paolo Romano</h5>
+                        <p>Palestra FitZone</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hosting Section -->
+    <section class="hosting reveal" id="hosting">
+        <div class="hosting-container">
+            <h2 class="section-title">Hosting & Manutenzione</h2>
+            <p class="section-subtitle">Mantieni il tuo sito sempre online, veloce e aggiornato</p>
+            
+            <div class="pricing-card">
+                <div class="pricing-badge">OFFERTA</div>
+                
+                <h3 style="font-family: 'Unbounded', cursive; font-size: 1.6rem; color: var(--light); margin-bottom: 0.5rem;">
+                    Piano Completo
+                </h3>
+                
+                <div class="price">29€</div>
+                <div class="price-period">al mese</div>
+                
+                <ul class="features-list">
+                    <li><i class="fas fa-check"></i><strong>Hosting affidabile</strong> - Server veloci e sicuri con 99.9% uptime</li>
+                    <li><i class="fas fa-check"></i><strong>Dominio incluso</strong> - Registrazione e rinnovo dominio .it o .com</li>
+                    <li><i class="fas fa-check"></i><strong>SSL certificato</strong> - Certificato di sicurezza HTTPS incluso</li>
+                    <li><i class="fas fa-check"></i><strong>Backup automatici</strong> - Backup giornalieri del tuo sito</li>
+                    <li><i class="fas fa-check"></i><strong>Aggiornamenti</strong> - Manutenzione e aggiornamenti di sicurezza</li>
+                    <li><i class="fas fa-check"></i><strong>Supporto tecnico</strong> - Assistenza prioritaria via email e telefono</li>
+                </ul>
+                
+                <a href="#contatti" class="btn btn-primary" style="margin-top: 1rem;">Attiva Ora</a>
+                
+                <p style="margin-top: 2rem; color: rgba(248, 249, 250, 0.6); font-size: 0.85rem;">
+                    Nessun vincolo - Disdici quando vuoi
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact reveal" id="contatti">
+        <h2 class="section-title">Contattaci</h2>
+        <p class="section-subtitle">Raccontaci il tuo progetto, ti risponderemo entro 24 ore</p>
+        
+        <div class="contact-container">
+            <form>
+                <div class="form-group">
+                    <label for="name">Nome e Cognome *</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email *</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Telefono</label>
+                    <input type="tel" id="phone" name="phone">
+                </div>
+                
+                <div class="form-group">
+                    <label for="service">Servizio di Interesse *</label>
+                    <select id="service" name="service" required>
+                        <option value="">Seleziona un servizio</option>
+                        <option value="sito-web">Sito Web Vetrina</option>
+                        <option value="social-media">Social Media Manager</option>
+                        <option value="ia">Integrazione IA</option>
+                        <option value="hosting">Hosting & Manutenzione</option>
+                        <option value="altro">Altro</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="message">Messaggio *</label>
+                    <textarea id="message" name="message" required placeholder="Raccontaci il tuo progetto..."></textarea>
+                </div>
+                
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Invia Richiesta</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-main">
+                <div class="footer-about">
+                    <div class="footer-logo">pappalardowebagency</div>
+                    <p>Innovazione digitale per il tuo business. Creiamo siti web, gestiamo social media e integriamo intelligenza artificiale per far crescere la tua attività online.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Link Rapidi</h4>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#servizi">Servizi</a></li>
+                        <li><a href="#chi-siamo">Chi Siamo</a></li>
+                        <li><a href="#portfolio">Portfolio</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Servizi</h4>
+                    <ul class="footer-links">
+                        <li><a href="#servizi">Siti Web</a></li>
+                        <li><a href="#servizi">Social Media</a></li>
+                        <li><a href="#servizi">Integrazione IA</a></li>
+                        <li><a href="#hosting">Hosting & Manutenzione</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Contatti</h4>
+                    <ul class="footer-links">
+                        <li><a href="#contatti">Richiedi Preventivo</a></li>
+                        <li><a href="mailto:info@pappalardowebagency.it">info@pappalardowebagency.it</a></li>
+                        <li><a href="tel:+393001234567">+39 300 123 4567</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>© 2025 Pappalardo Web Agency. Tutti i diritti riservati.</p>
+                <div class="footer-legal">
+                    <a href="#privacy">Privacy Policy</a>
+                    <a href="#cookie">Cookie Policy</a>
+                    <a href="#termini">Termini e Condizioni</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        }
+
+        function closeMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.remove('active');
+        }
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Form submission
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Grazie per averci contattato! Ti risponderemo entro 24 ore.');
+            this.reset();
+        });
+
+        // Navbar background on scroll
+        window.addEventListener('scroll', function() {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.style.background = 'rgba(10, 14, 39, 0.98)';
+                nav.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.3)';
+            } else {
+                nav.style.background = 'rgba(10, 14, 39, 0.95)';
+                nav.style.boxShadow = 'none';
+            }
+        });
+
+        // Smooth reveal animation on scroll (Wix-style)
+        const revealElements = document.querySelectorAll('.reveal');
+        
+        const revealOnScroll = () => {
+            const windowHeight = window.innerHeight;
+            const revealPoint = 100;
+
+            revealElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                
+                if (elementTop < windowHeight - revealPoint) {
+                    element.classList.add('active');
+                }
+            });
+        };
+
+        window.addEventListener('scroll', revealOnScroll);
+        revealOnScroll(); // Run on page load
+    </script>
+</body>
+</html>
